@@ -1,7 +1,7 @@
 runs/
 
-# Final runs not cited in the paper.
-final_runs/guess_word/20261010_155104_*
+# Runs not cited in the paper.
+experiments/guess_word/20261010_155104_*
 final_runs/guess_word_ablation/
 final_runs/guess_word_random_theta/
 final_runs/guess_word_fox/

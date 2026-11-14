@@ -1,0 +1,156 @@
+Paper experiment statistics
+Guess-word uses the last logged generation. Sum-of-squares uses the historical peak.
+Success for guess-word is any logged score of 0. Success for sum-of-squares is a peak at or above 24.5.
+
+Sum-of-squares, 2,000 generations
+=================================
+Score: historical peak fitness. Success threshold: 24.5.
+
+Condition                     Solved      Wilson 95%     Median                IQR
+----------------------------------------------------------------------------------
+Standard                        0/50       0.0--7.1%     23.850   23.831 to 23.859
+Standard-random                 2/50      1.1--13.5%     23.203   23.180 to 23.791
+Inherited-theta                16/50     20.8--45.8%     23.979   23.878 to 24.510
+Meta-theta                     37/50     60.4--84.1%     24.510   24.466 to 24.540
+Random-theta                    0/50       0.0--7.1%     23.278   23.203 to 23.622
+
+Success-rate permutation chi-square = 119.35, p = 5.000e-05 (20000 permutations, seed 0, (count+1)/(N+1)).
+Kruskal-Wallis H = 144.55, p = 3.001e-30.
+
+Pairwise tests. Holm is applied within this family only. A positive shift means the first condition has higher fitness.
+Contrast                                        RD  Fisher Holm       HL   Cliff   Score Holm
+---------------------------------------------------------------------------------------------
+Standard - Standard-random                   -0.04        1.000   +0.485   +0.57    2.523e-06
+Standard - Inherited-theta                   -0.32    5.122e-05   -0.217   -0.84    4.876e-12
+Standard - Meta-theta                        -0.74    2.075e-15   -0.667   -0.80    3.055e-11
+Standard - Random-theta                      +0.00        1.000   +0.335   +0.80    3.055e-11
+Standard-random - Inherited-theta            -0.28        0.002   -0.702   -0.84    4.876e-12
+Standard-random - Meta-theta                 -0.70    7.825e-13   -1.068   -0.80    3.055e-11
+Standard-random - Random-theta               +0.04        1.000   -0.007   -0.12        0.299
+Inherited-theta - Meta-theta                 -0.42    2.440e-04   -0.336   -0.40        0.001
+Inherited-theta - Random-theta               +0.32    5.122e-05   +0.679   +0.95    3.383e-15
+Meta-theta - Random-theta                    +0.74    2.075e-15   +0.976   +0.80    3.055e-11
+
+Guess-word, 19 characters, 250 generations
+==========================================
+Score: last-generation fitness. Success threshold: 0.
+
+Condition                     Solved      Wilson 95%     Median                IQR
+----------------------------------------------------------------------------------
+Standard                        0/50       0.0--7.1%        -12         -12 to -11
+Standard-random                 2/50      1.1--13.5%        -10          -11 to -7
+Inherited-theta                 0/50       0.0--7.1%        -11         -11 to -11
+Meta-theta                     18/50     24.1--49.9%         -1            -2 to 0
+Random-theta                    0/50       0.0--7.1%       -8.5           -9 to -8
+
+Success-rate permutation chi-square = 67.39, p = 5.000e-05 (20000 permutations, seed 0, (count+1)/(N+1)).
+Kruskal-Wallis H = 179.00, p = 1.221e-37.
+
+Pairwise tests. Holm is applied within this family only. A positive shift means the first condition has higher fitness.
+Contrast                                        RD  Fisher Holm       HL   Cliff   Score Holm
+---------------------------------------------------------------------------------------------
+Standard - Standard-random                   -0.04        1.000   -1.000   -0.56    1.913e-06
+Standard - Inherited-theta                   +0.00        1.000   -1.000   -0.45    2.287e-05
+Standard - Meta-theta                        -0.36    1.177e-05  -11.000   -1.00    1.173e-17
+Standard - Random-theta                      +0.00        1.000   -3.000   -1.00    1.173e-17
+Standard-random - Inherited-theta            +0.04        1.000   +1.000   +0.33        0.004
+Standard-random - Meta-theta                 -0.32    6.186e-04   -9.000   -0.86    3.305e-13
+Standard-random - Random-theta               +0.04        1.000   -1.000   -0.23        0.044
+Inherited-theta - Meta-theta                 -0.36    1.177e-05  -10.000   -1.00    3.662e-18
+Inherited-theta - Random-theta               +0.00        1.000   -2.000   -0.99    4.248e-18
+Meta-theta - Random-theta                    +0.36    1.177e-05   +7.000   +1.00    1.279e-17
+
+Guess-word, 35 characters, 2,000 generations
+============================================
+Score: last-generation fitness. Success threshold: 0.
+
+Condition                     Solved      Wilson 95%     Median                IQR
+----------------------------------------------------------------------------------
+Standard                        0/50       0.0--7.1%        -22         -23 to -22
+Standard-random                 0/50       0.0--7.1%        -20         -22 to -17
+Inherited-theta                 0/50       0.0--7.1%        -22         -22 to -21
+Meta-theta                      1/50      0.4--10.5%         -3           -4 to -2
+Random-theta                    0/50       0.0--7.1%        -18         -19 to -17
+
+Success-rate permutation chi-square = 4.02, p = 1.000 (20000 permutations, seed 0, (count+1)/(N+1)).
+Kruskal-Wallis H = 180.89, p = 4.796e-38.
+
+Pairwise tests. Holm is applied within this family only. A positive shift means the first condition has higher fitness.
+Contrast                                        RD  Fisher Holm       HL   Cliff   Score Holm
+---------------------------------------------------------------------------------------------
+Standard - Standard-random                   +0.00        1.000   -2.000   -0.53    8.429e-06
+Standard - Inherited-theta                   +0.00        1.000   -1.000   -0.47    2.103e-05
+Standard - Meta-theta                        -0.02        1.000  -19.000   -1.00    1.748e-17
+Standard - Random-theta                      +0.00        1.000   -5.000   -1.00    1.726e-17
+Standard-random - Inherited-theta            +0.00        1.000   +1.000   +0.33        0.006
+Standard-random - Meta-theta                 -0.02        1.000  -17.000   -0.91    1.998e-14
+Standard-random - Random-theta               +0.00        1.000   -2.000   -0.33        0.006
+Inherited-theta - Meta-theta                 -0.02        1.000  -19.000   -1.00    1.748e-17
+Inherited-theta - Random-theta               +0.00        1.000   -4.000   -1.00    1.748e-17
+Meta-theta - Random-theta                    +0.02        1.000  +15.000   +1.00    2.732e-17
+
+Guess-word ablation, 19 characters, 250 generations
+===================================================
+Score: last-generation fitness. Success threshold: 0.
+
+Condition                     Solved      Wilson 95%     Median                IQR
+----------------------------------------------------------------------------------
+Meta-theta                     20/50     27.6--53.8%         -1            -1 to 0
+node_add_prob                   0/50       0.0--7.1%        -11         -12 to -11
+node_delete_prob                0/50       0.0--7.1%      -11.5         -12 to -11
+conn_add_prob                   0/50       0.0--7.1%        -11         -12 to -11
+conn_delete_prob                0/50       0.0--7.1%        -11         -12 to -11
+weight_mutate_rate              0/50       0.0--7.1%        -11         -12 to -11
+weight_mutate_power             0/50       0.0--7.1%        -11         -12 to -11
+bias_mutate_rate               16/50     20.8--45.8%         -1            -1 to 0
+enable_disable_rate             0/50       0.0--7.1%        -11         -12 to -11
+
+Success-rate permutation chi-square = 139.13, p = 5.000e-05 (20000 permutations, seed 0, (count+1)/(N+1)).
+Kruskal-Wallis H = 266.36, p = 5.839e-53.
+
+Pairwise tests. Holm is applied within this family only. A positive shift means the first condition has higher fitness.
+Contrast                                        RD  Fisher Holm       HL   Cliff   Score Holm
+---------------------------------------------------------------------------------------------
+Meta-theta - node_add_prob                   +0.40    1.407e-06  +10.000   +1.00    7.330e-18
+Meta-theta - node_delete_prob                +0.40    1.407e-06  +11.000   +1.00    7.330e-18
+Meta-theta - conn_add_prob                   +0.40    1.407e-06  +11.000   +1.00    7.330e-18
+Meta-theta - conn_delete_prob                +0.40    1.407e-06  +11.000   +1.00    7.330e-18
+Meta-theta - weight_mutate_rate              +0.40    1.407e-06  +11.000   +1.00    7.330e-18
+Meta-theta - weight_mutate_power             +0.40    1.407e-06  +11.000   +1.00    7.330e-18
+Meta-theta - bias_mutate_rate                +0.08        0.532   +0.000   +0.10        0.336
+Meta-theta - enable_disable_rate             +0.40    1.407e-06  +11.000   +1.00    7.330e-18
+Meta-theta: final transmitted bias_mutate_rate median 0.0005, 41/50 below 0.05, 6/50 above 0.5 (last row of theta_best.csv, after the score was recorded)
+bias_mutate_rate: final transmitted bias_mutate_rate median 0.0004, 43/50 below 0.05, 6/50 above 0.5 (last row of theta_best.csv, after the score was recorded)
+
+Sum-of-squares ablation, 2,000 generations
+==========================================
+Score: historical peak fitness. Success threshold: 24.5.
+
+Condition                     Solved      Wilson 95%     Median                IQR
+----------------------------------------------------------------------------------
+Meta-theta                     42/50     71.5--91.7%     24.514   24.502 to 24.531
+node_add_prob                   0/50       0.0--7.1%     23.848   23.638 to 23.865
+node_delete_prob                0/50       0.0--7.1%     23.852   23.841 to 23.865
+conn_add_prob                   0/50       0.0--7.1%     23.843   23.392 to 23.860
+conn_delete_prob                0/50       0.0--7.1%     23.854   23.833 to 23.864
+weight_mutate_rate              3/50      2.1--16.2%     23.864   23.849 to 23.888
+weight_mutate_power             0/50       0.0--7.1%     23.863   23.785 to 23.875
+bias_mutate_rate                0/50       0.0--7.1%     23.861   23.843 to 23.882
+enable_disable_rate             0/50       0.0--7.1%     23.830   23.424 to 23.850
+
+Success-rate permutation chi-square = 344.00, p = 5.000e-05 (20000 permutations, seed 0, (count+1)/(N+1)).
+Kruskal-Wallis H = 149.74, p = 2.218e-28.
+
+Pairwise tests. Holm is applied within this family only. A positive shift means the first condition has higher fitness.
+Contrast                                        RD  Fisher Holm       HL   Cliff   Score Holm
+---------------------------------------------------------------------------------------------
+Meta-theta - node_add_prob                   +0.84    3.040e-19   +0.669   +0.93    7.043e-15
+Meta-theta - node_delete_prob                +0.84    3.040e-19   +0.662   +0.92    7.043e-15
+Meta-theta - conn_add_prob                   +0.84    3.040e-19   +0.675   +0.93    6.703e-15
+Meta-theta - conn_delete_prob                +0.84    3.040e-19   +0.662   +0.93    7.043e-15
+Meta-theta - weight_mutate_rate              +0.78    3.465e-16   +0.647   +0.84    5.699e-13
+Meta-theta - weight_mutate_power             +0.84    3.040e-19   +0.657   +0.93    7.043e-15
+Meta-theta - bias_mutate_rate                +0.84    3.040e-19   +0.650   +0.92    7.043e-15
+Meta-theta - enable_disable_rate             +0.84    3.040e-19   +0.693   +0.93    6.703e-15
+Meta-theta: final transmitted bias_mutate_rate median 0.0017, 36/50 below 0.05, 2/50 above 0.5 (last row of theta_best.csv, after the score was recorded)
+bias_mutate_rate: final transmitted bias_mutate_rate median 0.0022, 37/50 below 0.05, 6/50 above 0.5 (last row of theta_best.csv, after the score was recorded)

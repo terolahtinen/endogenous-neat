@@ -155,7 +155,7 @@ python -m endogenous_neat.experiment --task sum-squares \
   --config configs/sum-squares-endogenous.cfg \
   --mode meta-theta-ablation \
   --generations 2000 --runs 50 --seed 0 \
-  --output-dir final_runs/sos_ablation_2000_50/
+  --output-dir experiments/sos_ablation_2000_50/
 ```
 
 `--mode meta-theta-ablation` is the single-component sufficiency test. It launches full meta-theta plus one arm per θ field (nine arms). In each single-field arm that field is rewritten from its meta output and the other seven stay at the hand-tuned defaults.
@@ -176,11 +176,11 @@ Config: `configs/guess-word-endogenous.cfg`
 python -m endogenous_neat.experiment --task guess-word --mode standard --answer neat --generations 100 --runs 1
 python -m endogenous_neat.experiment --task guess-word --mode compare --answer "hello world" \
   --generations 200 --runs 5 --output-dir runs/guess_word/
-python -m endogenous_neat.experiment --task guess-word --mode random-theta \
-  --answer "michael soumen ingo" --generations 250 --runs 20 \
-  --config configs/guess-word-endogenous.cfg \
-  --output-dir final_runs/guess_word_random_theta/
+python -m endogenous_neat.experiment --task guess-word --mode random-theta --answer neat \
+  --generations 100 --runs 1 --output-dir runs/guess_word_random/
 ```
+
+The paper targets, budgets, and output directories are in [Reproducing the paper](#reproducing-the-paper).
 
 ### Dynamic NK landscape
 
@@ -361,6 +361,63 @@ Solve thresholds come from the task: XOR ≥ 3.9; pole ≥ 60.0; sum-squares ≥
 - **theta_best.csv / theta_population.csv**: how endogenous parameters drift under selection and (in meta-theta mode) meta-output pressure.
 - If population θ std collapses toward bounds, meta-outputs may be saturating — compare with `inherited-theta` to isolate meta-update effects.
 - **compare_fitness.png**: side-by-side learning curves; higher median and earlier threshold crossing favor a mode.
+
+## Reproducing the paper
+
+The reported comparisons are the five batches under `experiments/`. Unit tests do not rerun them. A new launch repeats the design, not the individual runs: the NEAT random generator is unseeded (`seed` is commented out in the configs). `--seed` only fixes the one standard-random λ draw, as `seed + run_index`.
+
+Install the submodule and the stats dependency, then launch from the repository root:
+
+```bash
+git submodule update --init --recursive
+pip install -e ./neat-python
+pip install -e ".[dev]"
+pip install scipy
+```
+
+The pinned neat-python commit is `7d9acae` (version 2.1.0). Python 3.11 or newer is required.
+
+`--mode compare` launches all five arms, including `random-theta`. The saved short-string and sum-of-squares logs were produced when `compare` had four arms, and `random-theta` was a separate process into the same directory. The statistics script reads those saved stamps. A new launch gets a new timestamp, so put it in a new output directory if you want to keep the reported logs separate.
+
+```bash
+# Short string, "michael soumen ingo", 250 generations, 50 runs.
+python -m endogenous_neat.experiment --task guess-word --mode compare \
+  --generations 250 --runs 50 --seed 0 --seed-fill elite \
+  --answer 'michael soumen ingo' \
+  --output-dir experiments/guess_word
+
+# Long string, "evolutionary computing and learning", 2,000 generations, 50 runs.
+python -m endogenous_neat.experiment --task guess-word --mode compare \
+  --generations 2000 --runs 50 --seed 0 --seed-fill elite \
+  --answer 'evolutionary computing and learning' \
+  --output-dir experiments/guess_word_evolutionary_2000_50
+
+# Sum-of-squares, 2,000 generations, 50 runs.
+python -m endogenous_neat.experiment --task sum-squares \
+  --config configs/sum-squares-endogenous.cfg \
+  --mode compare --generations 2000 --runs 50 --seed 0 \
+  --output-dir experiments/sos_compare_2000_50
+
+# Single-component ablations: full meta-theta plus one arm per θ field.
+python -m endogenous_neat.experiment --task guess-word --mode meta-theta-ablation \
+  --generations 250 --runs 50 --seed-fill elite \
+  --answer 'michael soumen ingo' \
+  --output-dir experiments/guess_word_ablation_50
+python -m endogenous_neat.experiment --task sum-squares \
+  --config configs/sum-squares-endogenous.cfg \
+  --mode meta-theta-ablation --generations 2000 --runs 50 --seed 0 \
+  --output-dir experiments/sos_ablation_2000_50
+```
+
+Each of those directories already contains the runs behind the paper. The 37 extra standard runs in `experiments/guess_word/20261010_155104_*` are not part of the reported sample.
+
+`compare_summary.txt` calls `max(best_fitness)` the final score for every task. The paper does that for sum-of-squares. For guess-word it uses the last logged generation, because a later generation can be farther from the target than an earlier one. The statistics script follows the paper:
+
+```bash
+python -m endogenous_neat.paper_stats --output experiments/paper_statistics.txt
+```
+
+It prints, for each batch, the success counts, Wilson 95% intervals, medians and quartiles, a 20,000-permutation chi-square test of the success table (seed 0), Kruskal–Wallis, and Holm-adjusted two-sided Fisher and Mann–Whitney tests with Hodges–Lehmann shifts and Cliff's delta. Guess-word success is any logged score of 0. Sum-of-squares success is a historical peak of at least 24.5. Ablation tests compare the same-batch full control with each single-field arm, and they are not pooled with the five-arm batches.
 
 ## Tests
 

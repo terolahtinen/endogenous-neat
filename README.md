@@ -1,6 +1,6 @@
 # Endogenous-Parameter NEAT
 
-A research prototype of **weak endogenous NEAT** (self-adaptive NEAT with endogenous operator-control parameters) built on a local fork of [neat-python](neat-python/).
+A research prototype of **weak endogenous NEAT** (self-adaptive NEAT with endogenous operator-control parameters) built on [neat-python](https://github.com/CodeReclaimers/neat-python), pinned at `7d9acae` in the `neat-python/` submodule.
 
 The [one-example sensor calibration case study](experiments/sensor_calibration/) includes a supplementary report, reproducible comparison of five variants over 1,000 generations, raw trajectories and saved networks.
 
@@ -37,7 +37,7 @@ This is a **stepping stone** toward full endogenous NEAT, not a self-replicating
 
 ## Installation
 
-This project depends on the included neat-python tree at `neat-python/`, pinned at `7d9acae`.
+This project depends on [neat-python](https://github.com/CodeReclaimers/neat-python) as a git submodule at `neat-python/`, pinned at `7d9acae`.
 
 ### Clone
 
@@ -63,9 +63,9 @@ pip install -e ".[dev]"
 pip install -e ".[ui]"    # optional local run browser
 ```
 
-### Updating the neat-python fork
+### Updating neat-python
 
-To move the submodule to a newer commit on the fork:
+To move the submodule to a newer commit:
 
 ```bash
 cd neat-python

@@ -154,9 +154,9 @@ def main():
         y=lines(f,y-.009,"Population size is 120. The same seeds (1–10), fork, configuration, and random streams were used as in the 100-generation comparison. All 50 runs reproduced their entire earlier 100-generation histories exactly, including population means. In total: 6,000,000 training genome evaluations and 192,000,000 training case evaluations. The earlier per-genome sensitivity check is not one of the five variants.",w=95,sz=9.7,step=.0195)
         sub(f,y-.021,"Code and data")
         y-=.059
-        for nam,url in [("Endogenous NEAT   /   "+PARENT[:12],"https://github.com/terolahtinen/endogenous-neat/tree/"+PARENT),
-                        ("Pinned NEAT-Python fork   /   "+FORK[:12],"https://github.com/terolahtinen/neat-python/tree/"+FORK)]:
-            ft(f,.083,y,nam,9.2,"#22558b",url=url);y-=.025
+        for nam in ("Endogenous NEAT   /   "+PARENT[:12],
+                    "Pinned NEAT-Python   /   "+FORK[:12]):
+            ft(f,.083,y,nam,9.2,"#22558b");y-=.025
         lines(f,y-.002,"The archive includes the runner, task scorer, raw histories, frozen champions, results tables, 100-generation reference records, plotting code and exact commands. The saved generation and seed data give unrounded values and threshold-crossing times.",w=98,sz=9,step=.018)
         pdf.savefig(f);plt.close(f)
         architecture_page(pdf, opt.data)

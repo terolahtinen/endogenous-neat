@@ -37,7 +37,7 @@ This is a **stepping stone** toward full endogenous NEAT, not a self-replicating
 
 ## Installation
 
-This project depends on [neat-python](https://github.com/terolahtinen/neat-python) as a **git submodule** at `neat-python/`.
+This project depends on the included neat-python tree at `neat-python/`, pinned at `7d9acae`.
 
 ### Clone
 
@@ -379,11 +379,13 @@ The pinned neat-python commit is `7d9acae` (version 2.1.0). Python 3.11 or newer
 
 `--mode compare` launches all five arms, including `random-theta`. The saved short-string and sum-of-squares logs were produced when `compare` had four arms, and `random-theta` was a separate process into the same directory. The statistics script reads those saved stamps. A new launch gets a new timestamp, so put it in a new output directory if you want to keep the reported logs separate.
 
+The 19-character target is not written in this repository. Set it before running the short-string commands, for example `export SHORT_TARGET='<the 19-character target>'`. Omitting `--answer` runs the default target `neat`, which is not the paper experiment.
+
 ```bash
-# Short string, "michael soumen ingo", 250 generations, 50 runs.
+# Short string, the 19-character target, 250 generations, 50 runs.
 python -m endogenous_neat.experiment --task guess-word --mode compare \
   --generations 250 --runs 50 --seed 0 --seed-fill elite \
-  --answer 'michael soumen ingo' \
+  --answer "$SHORT_TARGET" \
   --output-dir experiments/guess_word
 
 # Long string, "evolutionary computing and learning", 2,000 generations, 50 runs.
@@ -401,7 +403,7 @@ python -m endogenous_neat.experiment --task sum-squares \
 # Single-component ablations: full meta-theta plus one arm per θ field.
 python -m endogenous_neat.experiment --task guess-word --mode meta-theta-ablation \
   --generations 250 --runs 50 --seed-fill elite \
-  --answer 'michael soumen ingo' \
+  --answer "$SHORT_TARGET" \
   --output-dir experiments/guess_word_ablation_50
 python -m endogenous_neat.experiment --task sum-squares \
   --config configs/sum-squares-endogenous.cfg \

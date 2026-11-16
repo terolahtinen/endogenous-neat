@@ -16,7 +16,7 @@ The five variants used population seeds 1–10, 120 networks per generation and 
 | Random θ, refreshed after evaluation | 0/10 | 1/10 | 0.7500 | 1/10 |
 | Meta-θ | 0/10 | 7/10 | 0.9983 | 6/10 |
 
-The experiment uses the implementation at [parent revision 12dcffd](https://github.com/terolahtinen/endogenous-neat/tree/12dcffd7ed95e980196e55a50ced14d9e23ec441) and [NEAT fork revision 7d9acae](https://github.com/terolahtinen/neat-python/tree/7d9acae0a1e5d7ed6199ffbd525dd15c5c87a86f). The driver uses the configuration in `configs/xor-endogenous.cfg` and checks both revisions' implementation content. Population, control initialisation/mutation and random control rewrites have separate deterministic streams. The control streams use seeds 1,000,000 + population seed and 2,000,000 + population seed, respectively. Each run uses 120,000 training genome evaluations.
+The experiment uses the implementation at parent revision 12dcffd and neat-python revision 7d9acae. The driver uses the configuration in `configs/xor-endogenous.cfg` and checks both revisions' implementation content. Population, control initialisation/mutation and random control rewrites have separate deterministic streams. The control streams use seeds 1,000,000 + population seed and 2,000,000 + population seed, respectively. Each run uses 120,000 training genome evaluations.
 
 ## Reproduce
 

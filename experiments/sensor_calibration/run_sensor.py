@@ -1,4 +1,4 @@
-"""Seeded sensor benchmark on Lahtinen's published implementation. See README."""
+"""Seeded sensor benchmark. See README."""
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from random import Random
